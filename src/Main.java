@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 /**
  * Driver program for the Student Management System.
  *
@@ -8,6 +10,9 @@
 public class Main {
 
     public static void main(String[] args) {
+        // Always print decimals with a dot (3.80), whatever the system locale is
+        Locale.setDefault(Locale.US);
+
         printHeader("PART 1: Creating and updating students");
 
         Student alice = new Student("Alice Johnson", "S001", "Computer Science");
