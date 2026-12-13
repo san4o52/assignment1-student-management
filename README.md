@@ -4,6 +4,8 @@ A small Java console program that manages students and courses. It is built arou
 classes, `Student` and `Course`, and a driver program `Main` that shows how they work
 together and processes an array of students.
 
+**Version:** v1.0 &nbsp;|&nbsp; **Language:** Java (JDK 8+)
+
 ---
 
 ## Table of Contents
