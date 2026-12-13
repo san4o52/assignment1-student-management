@@ -1,19 +1,13 @@
 import java.util.Locale;
 
-/**
- * Represents a single university student.
- *
- * All fields are private, so the only way to read or change a student's
- * state is through the public methods below. Every setter validates its
- * input, which keeps a Student object in a valid state at all times.
- */
+// A university student; all fields are private (encapsulation)
 public class Student {
 
-    /** Lowest GPA a student can have. */
+    // Lowest GPA a student can have
     public static final double MIN_GPA = 0.0;
-    /** Highest GPA a student can have (4.0 scale). */
+    // Highest GPA a student can have (4.0 scale)
     public static final double MAX_GPA = 4.0;
-    /** GPA needed to be on the honors list. */
+    // GPA needed to be on the honors list
     public static final double HONORS_THRESHOLD = 3.5;
 
     private String name;
@@ -22,16 +16,9 @@ public class Student {
     private double gpa;
     private int credits;
 
-    /**
-     * Creates a new student. GPA starts at 0.0 and credits at 0.
-     *
-     * @param name  full name of the student
-     * @param id    student ID
-     * @param major academic program
-     * @throws IllegalArgumentException if any argument is null or blank
-     */
+    // Creates a new student with GPA 0.0 and 0 credits
     public Student(String name, String id, String major) {
-        // Validate directly instead of calling overridable setters from the constructor
+        // Check that the values are not empty before saving them
         this.name = requireText(name, "Name");
         this.id = requireText(id, "ID");
         this.major = requireText(major, "Major");
@@ -39,7 +26,7 @@ public class Student {
         this.credits = 0;
     }
 
-    // ---------- Getters ----------
+    // Getters
 
     public String getName() {
         return name;
@@ -61,7 +48,7 @@ public class Student {
         return credits;
     }
 
-    // ---------- Setters (with validation) ----------
+    // Setters (with validation)
 
     public void setName(String name) {
         this.name = requireText(name, "Name");
@@ -75,11 +62,7 @@ public class Student {
         this.major = requireText(major, "Major");
     }
 
-    /**
-     * Sets the GPA directly.
-     *
-     * @throws IllegalArgumentException if gpa is outside 0.0 - 4.0
-     */
+    // Sets the GPA directly
     public void setGpa(double gpa) {
         if (gpa < MIN_GPA || gpa > MAX_GPA || Double.isNaN(gpa)) {
             throw new IllegalArgumentException(
@@ -88,11 +71,7 @@ public class Student {
         this.gpa = gpa;
     }
 
-    /**
-     * Sets the total credits directly.
-     *
-     * @throws IllegalArgumentException if credits is negative
-     */
+    // Sets the total credits directly
     public void setCredits(int credits) {
         if (credits < 0) {
             throw new IllegalArgumentException("Credits cannot be negative, got: " + credits);
@@ -100,14 +79,9 @@ public class Student {
         this.credits = credits;
     }
 
-    // ---------- Utility methods ----------
+    // Utility methods
 
-    /**
-     * Increases the total earned credits.
-     *
-     * @param c number of credits to add (must be positive)
-     * @throws IllegalArgumentException if c is zero or negative
-     */
+    // Increases the total earned credits
     public void addCredits(int c) {
         if (c <= 0) {
             throw new IllegalArgumentException("Credits to add must be positive, got: " + c);
@@ -115,18 +89,12 @@ public class Student {
         this.credits += c;
     }
 
-    /**
-     * Updates the GPA. Uses the same validation as {@link #setGpa(double)}.
-     *
-     * @param newGPA the new GPA value (0.0 - 4.0)
-     */
+    // Updates the GPA
     public void updateGPA(double newGPA) {
         setGpa(newGPA);
     }
 
-    /**
-     * @return true if the student's GPA is 3.5 or higher
-     */
+    // Returns true if the student's GPA is 3.5 or higher
     public boolean isHonors() {
         return gpa >= HONORS_THRESHOLD;
     }
@@ -137,9 +105,9 @@ public class Student {
                 id, name, major, gpa, credits, isHonors() ? ", HONORS" : "");
     }
 
-    // ---------- Private helpers ----------
+    // Private helpers
 
-    /** Rejects null or blank strings and returns the trimmed value. */
+    // Rejects null or blank strings and returns the trimmed value
     private static String requireText(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(fieldName + " cannot be null or empty");

@@ -1,12 +1,6 @@
 import java.util.Locale;
 
-/**
- * Driver program for the Student Management System.
- *
- * Part 1 shows how Student and Course objects work together.
- * Part 2 processes an array of students with static helper methods.
- * Part 3 shows that invalid data and bad indexes are rejected.
- */
+// Driver program: creates students, fills a course and processes the student array
 public class Main {
 
     public static void main(String[] args) {
@@ -82,14 +76,9 @@ public class Main {
         System.out.println("  " + bob);
     }
 
-    // ---------- Part 2: static array-processing methods ----------
+    // Part 2: static array-processing methods
 
-    /**
-     * Finds the student with the highest GPA.
-     *
-     * @param arr array of students (null entries are skipped)
-     * @return the top student, or null if the array is null or empty
-     */
+    // Finds the student with the highest GPA
     public static Student getTopStudent(Student[] arr) {
         if (arr == null) {
             return null;
@@ -103,12 +92,7 @@ public class Main {
         return top;
     }
 
-    /**
-     * Counts how many students are on the honors list.
-     *
-     * @param arr array of students (null entries are skipped)
-     * @return number of students with GPA >= 3.5
-     */
+    // Counts how many students are on the honors list
     public static int countHonors(Student[] arr) {
         if (arr == null) {
             return 0;
@@ -122,12 +106,7 @@ public class Main {
         return count;
     }
 
-    /**
-     * Adds up the credits of every student.
-     *
-     * @param arr array of students (null entries are skipped)
-     * @return sum of all credits
-     */
+    // Adds up the credits of every student
     public static int totalCredits(Student[] arr) {
         if (arr == null) {
             return 0;
@@ -141,7 +120,7 @@ public class Main {
         return total;
     }
 
-    // ---------- Output helpers ----------
+    // Output helpers
 
     private static void printHeader(String title) {
         System.out.println();
@@ -150,7 +129,7 @@ public class Main {
         System.out.println("==================================================");
     }
 
-    /** Runs an action that is expected to fail and prints the error message. */
+    // Runs an action that is expected to fail and prints the error message
     private static void tryAction(String description, Runnable action) {
         try {
             action.run();
