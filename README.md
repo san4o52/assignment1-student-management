@@ -4,7 +4,7 @@ A small Java console program that manages students and courses. It is built arou
 classes, `Student` and `Course`, and a driver program `Main` that shows how they work
 together and processes an array of students.
 
-**Version:** v1.0 &nbsp;|&nbsp; **Language:** Java (JDK 8+)
+**Version:** v1.0 &nbsp;|&nbsp; **Language:** Java (JDK 23) &nbsp;|&nbsp; **IDE:** IntelliJ IDEA 2026.3.1
 
 ---
 
@@ -182,7 +182,7 @@ The driver runs in three parts:
 
 ## C. Instructions to Compile and Run
 
-Requirements: JDK 8 or newer (tested with JDK 23).
+Requirements: JDK 8 or newer. Developed and tested with JDK 23 in IntelliJ IDEA 2026.3.1.
 
 ```bash
 cd src
