@@ -238,15 +238,16 @@ Every invalid operation is rejected with a clear message, and the student data s
 
 ## E. Reflection
 
-This assignment showed me how much of a class's design is about what it *refuses* to do.
-Writing getters and setters looks like boilerplate at first, but once the setters started
-checking input (GPA between 0.0 and 4.0, credits never negative, names never blank), a
-`Student` object could no longer end up in an impossible state. The same idea applied to
-`Course`: keeping the `Student[]` array private and only exposing `addStudent` and the
-calculation methods means nobody can overwrite a seat by accident or put `null` where a
-student should be. I also practised composition, where `Course` is built *from* `Student`
-objects and works with them only through their public methods, and I wrote static helper
-methods that loop over an array of objects to find a maximum, count matches and sum values.
+This assignment showed me how much of a class's design is about what it *refuses* to do. 
+Java is new language for me but remind me c++.Writing getters and setters looks like 
+boilerplate at first, but once the setters started checking input (GPA between 0.0 and 4.0,
+credits never negative, names never blank), a `Student` object could no longer end up in an
+impossible state. The same idea applied to `Course`: keeping the `Student[]` array private
+and only exposing `addStudent` and thecalculation methods means nobody can overwrite a seat
+by accident or put `null` where a student should be. I also practised composition,
+where `Course` is built *from* `Student` objects and works with them only through
+their public methods, and I wrote static helper methods that loop over an array of objects
+to find a maximum, count matches and sum values.
 
 The main challenges were the edge cases. A fixed-size array has empty seats, so every loop
 in `Course` and every static method in `Main` has to skip `null` entries. Otherwise the
